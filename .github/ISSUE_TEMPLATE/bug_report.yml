@@ -1,0 +1,62 @@
+name: Bug 报告
+description: 页面报错、数据不对、部署失败
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全漏洞请走 [SECURITY.md](../blob/main/SECURITY.md) 的私密渠道，不要开公开 issue。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 页面左下角水印（`日期-短哈希`）或 package.json 的 version
+      placeholder: 20261213-133606-b5fea80
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 运行方式
+      options:
+        - 自己部署（Supabase）
+        - 自己部署（PostgREST 单用户）
+        - 本地模式（数据在浏览器里）
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开页面开始，一步一步写，别跳步
+      placeholder: |
+        1. 打开 /techniques
+        2. 点「新建技巧」
+        3. 填名称后点保存
+        4. 控制台报 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 有报错就贴错误码与信息（**先删掉密钥、邮箱、JWT**）
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: iPhone 15 / Safari 18；或 Chrome 131 / macOS 15

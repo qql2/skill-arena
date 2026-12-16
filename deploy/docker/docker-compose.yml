@@ -1,0 +1,63 @@
+# 一键自托管：PostgreSQL + PostgREST + 静态站
+#
+#   cd deploy/docker && docker compose up -d --build
+#   打开 http://localhost:8080
+#
+# 单用户模式：没有登录墙，任何能访问 8080 的人都能读写。
+# 只在本机 / 可信内网用；要对外就换成 Supabase 登录 + RLS（见 README「自己部署」）。
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: arena
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: arena
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d arena"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  init-db:
+    image: postgres:15-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: arena
+      PGPASSWORD: arena
+    volumes:
+      - ../../db:/db:ro
+      - ./compat-stub.sql:/stub.sql:ro
+      - ./init-db.sh:/init-db.sh:ro
+    entrypoint: ["sh", "/init-db.sh"]
+    restart: "no"
+
+  rest:
+    image: postgrest/postgrest:v12.2.3
+    depends_on:
+      init-db:
+        condition: service_completed_successfully
+    environment:
+      PGRST_DB_URI: postgres://postgres:arena@db:5432/arena
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: web_anon
+    expose:
+      - "3000"
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    depends_on:
+      init-db:
+        condition: service_completed_successfully
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

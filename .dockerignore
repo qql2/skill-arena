@@ -1,0 +1,23 @@
+# 构建只需要源码；把本地凭据、内部文档、依赖缓存统统挡在上下文外
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.wrangler
+.workbuddy
+.env
+.env.local
+.env.*.local
+*.log
+
+# 内部过程文档不进任何镜像层
+plans
+progress.md
+task_plan.md
+q.json
+docs/agent-memory
+AGENTS.md
+
+# 本身不需要进镜像的
+deploy/docker

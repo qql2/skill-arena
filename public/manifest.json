@@ -1,0 +1,14 @@
+{
+  "name": "Skill Arena · 通用技巧竞技场",
+  "short_name": "Skill Arena",
+  "description": "把技巧两两放进具体场景对决，按 Elo 排出现什么场景下什么技巧真管用。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e07c00",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
