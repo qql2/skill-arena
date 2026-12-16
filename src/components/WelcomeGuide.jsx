@@ -23,7 +23,7 @@ export default function WelcomeGuide({ navigate }) {
   const steps = [
     {
       title: '新建两条技巧',
-      body: '对决要两条才开打。各写一句就行，比如「发球盯对方手腕」。',
+      body: '对决要两条才开打。各写一句就行，越具体越好。',
       action: { label: '去新建', onClick: () => navigate('techniques') },
     },
     {

@@ -1,6 +1,6 @@
 /**
  * 模糊搜索：按空格拆成多个词，每个词都必须命中（词间是 AND）。
- * 单词命中 = 连续子串 或 字符按序出现的子序列（如「反手拉下」命中「反手拉下旋后拉冲」）。
+ * 单词命中 = 连续子串 或 字符按序出现的子序列（如「甲乙」命中「甲乙丙丁」）。
  */
 export function fuzzyMatch(query, text) {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -23,8 +23,7 @@ function isSubsequence(s, t) {
  *   1. 全字段文本（调用方拼接，子串/子序列模糊）
  *   2. 预计适用来源：expectedLabels(t) 任一标签 label 包含该词
  *   3. 实战来源：scenarioLabels(t)（该技巧在哪些场景存在过积分）任一标签 label 包含该词
- * 标签包含语义（用户约束）：label.includes(word) 即命中——「旋转」命中
- * 「反手+旋转」「正手+旋转」场景里的旋转标签；多关键词间取交集（AND）。
+ * 标签包含语义（用户约束）：label.includes(word) 即命中；多关键词间取交集（AND）。
  */
 export function techniqueMatcher(query, { fields, expectedLabels, scenarioLabels }) {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)

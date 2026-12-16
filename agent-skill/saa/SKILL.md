@@ -76,16 +76,16 @@ bash scripts/saa skip --a <id> --b <id> --tag tag_a,tag_b
 
 **④ 查「这个场景谁最强 / 哪个域最热闹」**
 ```bash
-bash scripts/saa leaderboard --domain pingpong --tag backhand,body_feel --sort win_rate --limit 5
-bash scripts/saa stats --domain pingpong          # 各场景对战量
+bash scripts/saa leaderboard --domain demo --tag tag_a,tag_b --sort win_rate --limit 5
+bash scripts/saa stats --domain demo          # 各场景对战量
 bash scripts/saa domains                          # 全局概览
 ```
 
 **⑤ 给技巧配图（AI 也能传）**
 ```bash
-bash scripts/saa image-upload ./cover.webp --technique "反手撕"   # 传公开桶 + 写 image_url
-bash scripts/saa image-upload ./cover.webp --domain-cover --domain pingpong
-bash scripts/saa image-clear --technique "反手撕"                  # 解绑并删桶内对象
+bash scripts/saa image-upload ./cover.webp --technique "技巧名"   # 传公开桶 + 写 image_url
+bash scripts/saa image-upload ./cover.webp --domain-cover --domain demo
+bash scripts/saa image-clear --technique "技巧名"                  # 解绑并删桶内对象
 ```
 桶 `skill-arena` 公开读、≤5 MB、只收 webp/jpeg/png/gif；命令会读回公开 URL 校验字节数，
 任一步失败都会报错而不是只写半截。网页技巧详情/对战卡会直接显示这个 URL。

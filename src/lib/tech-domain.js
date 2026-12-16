@@ -22,7 +22,7 @@ export function expectedLabelsOf(t, tagsById) {
 
 /**
  * 维度化的「预计适用」展示：同组标签用顿号（或：任一命中即可），组间用间隔号（且：各维度都要过）。
- * 例：手别:{正手,反手} × 球性:{拉下旋} → 「正手、反手 · 拉下旋」。
+ * 例：维度一:{甲,乙} × 维度二:{丙} → 「甲、乙 · 丙」。
  */
 export function dimExpectedOf(t, tagsById) {
   const tags = (t?.expected_tags || [])

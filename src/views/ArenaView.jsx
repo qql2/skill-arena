@@ -202,7 +202,7 @@ export default function ArenaView({ tagIds, goLeaderboard }) {
     let source = '预计适用场景'
     let pool = preferred
     // 高分档 = 场景积分直排：打过对的技巧（board 口径，含画像悬空的实战验证条）必须全量入池，
-    // 否则排行榜高分条会被悬空规则漏抽（例：蓄力极限压后在「正手·身体发力感」榜第二却抽不出）。
+    // 否则排行榜高分条会被悬空规则漏抽（例：某条技巧在某个场景榜排第二却抽不出）。
     if (drawMode === 'high') {
       pool = [...new Map([...preferred, ...rated].map((t) => [t.id, t])).values()]
     }
@@ -359,7 +359,7 @@ export default function ArenaView({ tagIds, goLeaderboard }) {
         {selectedTags.length === 0 && (
           <Card variant="filled">
             <Empty title="先选一个场景">
-              场景 = 标签组合。比如勾「反手」+「拉下旋」，系统就会在这个情境下抽两个技巧，让你裁决谁更管用。
+              场景 = 标签组合。勾两个标签，系统就会在这个情境下抽两个技巧，让你裁决谁更管用。
             </Empty>
           </Card>
         )}

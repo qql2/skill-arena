@@ -176,10 +176,10 @@ const TagForm = forwardRef(function TagForm(
           label="别名（搜索用，可留空）"
           value={aliasesText}
           onValueChange={setAliasesText}
-          placeholder="起下旋、拉下转"
+          placeholder="别名一、别名二"
         />
         <p className="card-hint" style={{ marginTop: 4 }}>
-          用顿号或逗号分隔。输这些词也能搜到这个标签（如「起下旋」→ 拉下旋）；别名只影响搜索，不参与场景键。
+          用顿号或逗号分隔。别名只影响搜索，不参与场景键。
         </p>
       </div>
       {!hideActions && (

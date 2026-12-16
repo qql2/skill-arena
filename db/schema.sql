@@ -70,8 +70,8 @@ create unique index if not exists tags_label_uniq on tags (domain_id, lower(btri
 create index if not exists tags_sort_idx on tags (domain_id, sort_order, label);
 
 -- 别名（2026-11-26）：同义词/口语说法，只用于搜索匹配，不参与场景键。
--- 例：拉下旋 aliases = {起下旋, 拉下}; 输入「反手起下旋」也能切出「反手」+「拉下旋」。
--- 不加唯一约束：两个标签共享一个别名（如「拉」）是允许的，匹配到谁由分词结果决定。
+-- 例：标签 X 的 aliases = {X1, X2}; 输入里出现别名 X1 时同样能切出标签 X。
+-- 不加唯一约束：两个标签共享一个别名是允许的，匹配到谁由分词结果决定。
 alter table tags add column if not exists aliases text[] not null default '{}';
 
 comment on table  tags is '情境标签，域内唯一；场景 = 标签组合';

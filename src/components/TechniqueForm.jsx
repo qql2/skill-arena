@@ -186,7 +186,7 @@ export const TechniqueForm = forwardRef(function TechniqueForm(
 
   return (
     <div className="m3-form">
-      {/* 标题经常 20 字以上（例如「反手拉下旋瞬间加速度亮板头」），单行输入框看不全，
+      {/* 标题经常 20 字以上（带括号补充说明的长名字很常见），单行输入框看不全，
           改用随内容长高的文本域：1 行起、6 行封顶，超出内部滚动 */}
       <AutoGrowTextArea
         label="技巧名称"
