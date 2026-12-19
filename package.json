@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "description": "通用技巧竞技场 —— 多知识库的技巧两两对决，按 Elo 积分排出在什么场景下哪条真管用",
+  "homepage": "https://arena.qql2.top",
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "vite",
