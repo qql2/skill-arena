@@ -1,0 +1,50 @@
+# ============================================================================
+# 自建 PostgREST 配置示例
+# ============================================================================
+# 用法：
+#   postgrest deploy/postgrest.conf.example
+#
+# 然后前端 .env 里：
+#   VITE_DB_PROVIDER=postgrest
+#   VITE_DB_URL=http://localhost:3000
+#   VITE_DB_KEY=（没开 JWT 鉴权就留空）
+#
+# 前置步骤（在目标数据库上按顺序执行）：
+#   psql "$DATABASE_URL" -f db/schema.sql
+#   psql "$DATABASE_URL" -f db/migrations/0001_workspaces.sql   # 然后 0002 … 0016，按序号
+#   psql "$DATABASE_URL" -f db/security-postgrest.sql           # 建 web_anon 角色并关 RLS
+#
+# 注意：security-postgrest.sql 是「单用户自托管」放行脚本，会把 RLS 全部关掉。
+#       多人共用或对外提供服务时不要执行它，改走 Supabase 登录 + RLS。
+#
+# macOS 上如果是从 GitHub 下载的独立二进制，可能还需要指定 libpq：
+#   DYLD_LIBRARY_PATH=/usr/local/opt/postgresql@15/lib ./postgrest deploy/postgrest.conf.example
+# ============================================================================
+
+# 数据库连接串。注意用 PostgREST 能连上的地址（本机 Homebrew Postgres 用 127.0.0.1）
+db-uri = "postgres://用户@127.0.0.1:5432/数据库名"
+
+# 只暴露 public schema
+db-schemas = "public"
+
+# 匿名请求使用的角色（由 db/security-postgrest.sql 创建）
+db-anon-role = "web_anon"
+
+# 监听地址。自己电脑上用 127.0.0.1；要让局域网/公网访问改成 0.0.0.0（务必配合鉴权）
+server-host = "127.0.0.1"
+server-port = 3000
+
+# 允许浏览器跨域调用（前端是静态站，域名和 API 不同源，必须有 CORS）
+# 生产环境建议改成你的站点域名，例如 "https://ttskills.pages.dev"
+server-cors-allowed-origins = "*"
+
+# 单次最多返回多少行。不设则不限；个人使用可以不设。
+# db-max-rows = 10000
+
+# ---------------------------------------------------------------------------
+# 可选：JWT 鉴权（要做多用户或想比 anon 角色更严时再开）
+# ---------------------------------------------------------------------------
+# jwt-secret = "至少32位的随机串"
+#
+# 开了之后前端要带 token，前端 .env 里设 VITE_DB_KEY=<JWT>。
+# 只服务自己一个人的话，不必开 JWT：执行 db/security-postgrest.sql 即可。

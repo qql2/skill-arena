@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # 前端依赖：每周一开 PR，最多同时 5 个，避免刷屏
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  # GitHub Actions 自身也要跟版本
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# ============================================================================
+# saa — Skill Arena 竞技场 CLI 唯一入口（双引擎）
+#
+#   有 Node ≥ 18 → 走 scripts/saa.mjs（推荐：与网页端算法逐函数一致）
+#   没有 Node     → 自动回落 scripts/saa.sh（curl + jq，无 Node 环境的兜底）
+#
+# 强制指定引擎：
+#   SAA_CLI=bash bash saa <命令>     # 强制 bash 版
+#   SAA_CLI=node bash saa <命令>     # 强制 Node 版（没有就是报错）
+#
+# 引擎自检：bash saa --engine
+# ============================================================================
+set -uo pipefail
+
+SELF="${BASH_SOURCE[0]}"
+# 跟随软链，拿到脚本真实目录
+while [ -L "$SELF" ]; do
+  LINK="$(readlink "$SELF")"
+  case "$LINK" in
+    /*) SELF="$LINK" ;;
+    *) SELF="$(cd -P "$(dirname "$SELF")" && pwd)/$LINK" ;;
+  esac
+done
+DIR="$(cd -P "$(dirname "$SELF")" && pwd)"
+
+node_ok() {
+  command -v node >/dev/null 2>&1 || return 1
+  node -e 'const [maj]=process.versions.node.split(".").map(Number);process.exit(maj>=18?0:1)' >/dev/null 2>&1 || return 1
+  [ -f "$DIR/saa.mjs" ] || return 1
+  return 0
+}
+
+ENGINE="${SAA_CLI:-auto}"
+
+if [ "${1:-}" = "--engine" ]; then
+  NODE_V="$(node -v 2>/dev/null || echo '未安装')"
+  if node_ok; then echo "engine=node  (node $NODE_V, 与网页同算法)"; else echo "engine=bash  (node $NODE_V, 回落 curl+jq)"; fi
+  exit 0
+fi
+
+case "$ENGINE" in
+  bash)
+    exec bash "$DIR/saa.sh" "$@"
+    ;;
+  node)
+    node_ok || { echo "❌ SAA_CLI=node 但环境里没有可用的 Node ≥ 18；去掉该变量可回落 bash 版" >&2; exit 1; }
+    exec node "$DIR/saa.mjs" "$@"
+    ;;
+  *)
+    if node_ok; then
+      exec node "$DIR/saa.mjs" "$@"
+    fi
+    exec bash "$DIR/saa.sh" "$@"
+    ;;
+esac
