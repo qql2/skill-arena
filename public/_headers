@@ -1,0 +1,21 @@
+# 缓存策略：Netlify 与 Cloudflare Pages 都支持这个 _headers 文件格式
+# （构建时会从 public/ 复制到 dist/ 根目录）
+
+# 带内容哈希的构建产物：内容变了文件名就变，可以永久缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 入口 HTML 不缓存，保证每次部署后立刻拿到新版本
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 安全基线：只放不会因内容判断错而白屏的几项（CSP 需要逐源核对，单独再上）
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  X-Frame-Options: SAMEORIGIN

@@ -1,0 +1,213 @@
+/* ============================================================
+ * 动效层：在 Material 3 规范曲线上把节奏整体放慢，并补足
+ * 页面进入、列表入列、卡片悬停、按压反馈、导航指示器与换色过渡。
+ * 只做视觉层增强，不改布局与命中区域。
+ * ============================================================ */
+
+/* 1) 放慢节奏：覆盖 tokens.css 里的 motion 时长（同优先级、后加载生效） */
+:root {
+  --md-sys-motion-duration-short1: 120ms;
+  --md-sys-motion-duration-short2: 200ms;
+  --md-sys-motion-duration-short3: 260ms;
+  --md-sys-motion-duration-short4: 340ms;
+  --md-sys-motion-duration-medium1: 340ms;
+  --md-sys-motion-duration-medium2: 480ms;
+  --md-sys-motion-duration-medium3: 560ms;
+  --md-sys-motion-duration-medium4: 640ms;
+  --md-sys-motion-duration-long1: 640ms;
+  --md-sys-motion-duration-long2: 820ms;
+  --md-sys-motion-duration-long3: 1000ms;
+  --md-sys-motion-duration-long4: 1200ms;
+}
+
+/* 2) 页面切换：轻微上浮 + 淡入，不用位移大动画，手机上不晕 */
+@keyframes saa-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page {
+  animation: saa-page-in var(--md-sys-motion-duration-medium4)
+    var(--md-sys-motion-easing-emphasized-decelerate) both;
+}
+
+/* 3) 列表与卡片：入列时错峰浮现，最多排到第 8 项，避免长列表拖慢 */
+@keyframes saa-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.m3-list__row,
+.m3-card,
+.m3-rank__row {
+  animation: saa-rise-in var(--md-sys-motion-duration-medium2)
+    var(--md-sys-motion-easing-emphasized-decelerate) both;
+}
+
+.m3-list__row:nth-child(1),
+.m3-card:nth-child(1),
+.m3-rank__row:nth-child(1) {
+  animation-delay: 40ms;
+}
+.m3-list__row:nth-child(2),
+.m3-card:nth-child(2),
+.m3-rank__row:nth-child(2) {
+  animation-delay: 90ms;
+}
+.m3-list__row:nth-child(3),
+.m3-card:nth-child(3),
+.m3-rank__row:nth-child(3) {
+  animation-delay: 140ms;
+}
+.m3-list__row:nth-child(4),
+.m3-card:nth-child(4),
+.m3-rank__row:nth-child(4) {
+  animation-delay: 190ms;
+}
+.m3-list__row:nth-child(5),
+.m3-card:nth-child(5) {
+  animation-delay: 240ms;
+}
+.m3-list__row:nth-child(6),
+.m3-card:nth-child(6) {
+  animation-delay: 290ms;
+}
+.m3-list__row:nth-child(7),
+.m3-card:nth-child(7) {
+  animation-delay: 340ms;
+}
+.m3-list__row:nth-child(8),
+.m3-card:nth-child(8) {
+  animation-delay: 390ms;
+}
+
+/* 4) 按压与悬停：状态层用放大/抬升表达，时长走 slow 档 */
+.m3-btn,
+.m3-card,
+.m3-list__row,
+.m3-chip,
+.m3-navbar__item,
+.m3-segmented__item {
+  transition:
+    background-color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-medium1)
+      var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-btn:active {
+  transform: scale(0.97);
+}
+
+.m3-card:hover {
+  transform: translateY(-2px);
+}
+
+.m3-list__row:hover {
+  transform: translateY(-1px);
+}
+
+/* 5) 底部导航：选中指示器与图标轻微回弹 */
+@keyframes saa-nav-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.m3-navbar__item[aria-selected='true'] .m3-navbar__indicator,
+.m3-navbar__item[aria-current='page'] .m3-navbar__indicator {
+  animation: saa-nav-pop var(--md-sys-motion-duration-medium2)
+    var(--md-sys-motion-easing-emphasized) both;
+}
+
+.m3-navbar__indicator {
+  transition:
+    background-color var(--md-sys-motion-duration-medium2)
+      var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-medium2)
+      var(--md-sys-motion-easing-emphasized);
+}
+
+/* 6) 菜单与浮层：从锚点方向展开 */
+@keyframes saa-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.m3-menu {
+  animation: saa-menu-in var(--md-sys-motion-duration-short4)
+    var(--md-sys-motion-easing-emphasized-decelerate) both;
+  transform-origin: top right;
+}
+
+.m3-snackbar {
+  animation-duration: var(--md-sys-motion-duration-medium4);
+}
+
+/* 7) 换色过渡：只在切换色板的那一下挂 .saa-color-anim，避免首屏闪 */
+.saa-color-anim,
+.saa-color-anim .m3-shell,
+.saa-color-anim .m3-app-bar,
+.saa-color-anim .m3-navbar,
+.saa-color-anim .page,
+.saa-color-anim .m3-card,
+.saa-color-anim .m3-btn,
+.saa-color-anim .m3-list__row,
+.saa-color-anim .m3-chip,
+.saa-color-anim .m3-tabs {
+  transition:
+    background-color var(--md-sys-motion-duration-long2)
+      var(--md-sys-motion-easing-emphasized),
+    color var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized),
+    border-color var(--md-sys-motion-duration-long2)
+      var(--md-sys-motion-easing-emphasized),
+    fill var(--md-sys-motion-duration-long2) var(--md-sys-motion-easing-emphasized);
+}
+
+/* 8) 系统「减少动态效果」优先：把新增动画全部关掉 */
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .m3-list__row,
+  .m3-card,
+  .m3-rank__row,
+  .m3-menu,
+  .m3-navbar__indicator {
+    animation: none !important;
+  }
+  .m3-btn:active,
+  .m3-card:hover,
+  .m3-list__row:hover {
+    transform: none;
+  }
+  .saa-color-anim,
+  .saa-color-anim * {
+    transition: none !important;
+  }
+}
